@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Aether Strike — Open World FPS</title>
-<meta name="description" content="Aether Strike: a smooth low-poly open-world FPS. Explore a smooth valley, defend the village against bot waves, host or join a room code and play in the same world with friends.">
+<meta name="description" content="Aether Strike: a smooth low-poly open-world FPS. Explore a smooth valley, defend the village against bot waves, press DEPLOY and you directly join one global open world with every other player — no room code.">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--amber:#ffb62e;--green:#7ee787;--red:#ff4d4d;--panel:rgba(8,14,10,.72);--line:rgba(255,182,46,.35)}
@@ -224,19 +224,14 @@ kbd{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;background:#1c2b
 #mpBar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:9px;background:rgba(255,182,46,.08);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 #mpTitle{font-weight:800;letter-spacing:.12em;color:var(--amber);font-size:13px;white-space:nowrap}
 #mpBar input{background:rgba(5,10,7,.9);border:1px solid rgba(255,255,255,.3);border-radius:8px;color:#fff;font-size:14px;padding:9px 10px;min-height:44px;min-width:0}
-#playerNameInput{width:128px}#joinInput{width:168px;text-transform:uppercase}
-#mpBar button{border:0;border-radius:8px;font-weight:800;letter-spacing:.08em;padding:10px 14px;min-height:44px;font-size:13.5px}
-#hostBtn{background:linear-gradient(180deg,#ffc94d,#f39c12);color:#241500}
-#joinBtn{background:#2ea043;color:#fff}
-#copyRoomBtn,#leaveBtn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)!important}
-#roomCode{font-family:ui-monospace,Consolas,monospace;font-size:19px;font-weight:800;letter-spacing:.22em;color:var(--green)}
+#playerNameInput{width:150px}
 #mpStatus{font-size:12.5px;color:#b9d2ba;flex:1 1 180px;line-height:1.35}
 #mpStatus.err{color:#ff9a9a}#mpStatus.ok{color:var(--green)}
 #playerList{left:calc(10px + env(safe-area-inset-left,0px));top:292px;background:var(--panel);border:1px solid var(--line);padding:7px 11px;font-size:13px;line-height:1.5;display:none;min-width:150px}
 #playerList b{color:var(--amber);letter-spacing:.14em;font-size:11px;text-transform:uppercase;display:block}
 #playerList .php{color:#b9d2ba;font-family:ui-monospace,Consolas,monospace;font-size:12px}
-@media(orientation:landscape) and (max-height:540px){#mpBar{margin-top:6px;padding:5px 8px}#mpBar input,#mpBar button{min-height:38px;padding:6px 10px}#mpStatus{font-size:11.5px}}
-@media(orientation:portrait) and (pointer:coarse) and (max-width:640px){#playerNameInput{width:104px}#joinInput{width:132px}#mpStatus{flex-basis:100%}#playerList{top:250px}}
+@media(orientation:landscape) and (max-height:540px){#mpBar{margin-top:6px;padding:5px 8px}#mpBar input{min-height:38px;padding:6px 10px}#mpStatus{font-size:11.5px}}
+@media(orientation:portrait) and (pointer:coarse) and (max-width:640px){#playerNameInput{width:120px}#mpStatus{flex-basis:100%}#playerList{top:250px}}
 body.menuOpen #playerList,body.menuOpen #shareBtn,body.menuOpen #qualityBtn,body.menuOpen #fsBtn,body.menuOpen #voiceBtn,body.menuOpen #fpsChip,body.menuOpen #minimapWrap,body.menuOpen #topbar,body.menuOpen #compass,body.menuOpen #bottomLeft,body.menuOpen #ammoBox,body.menuOpen #chat,body.menuOpen #inventory,body.menuOpen #questBox,body.menuOpen #petPanel,body.menuOpen #killfeed{display:none!important}
 </style>
 </head>
@@ -244,8 +239,8 @@ body.menuOpen #playerList,body.menuOpen #shareBtn,body.menuOpen #qualityBtn,body
 <div id="game"></div>
 <div id="vignette"></div>
 <div id="errorBox"></div>
-<div class="hud" id="fpsChip"><span id="fpsVal">-- FPS</span><small id="seedVal">SEED ----</small></div>
-<button id="shareBtn" type="button">SHARE SCORE + SEED</button>
+<div class="hud" id="fpsChip"><span id="fpsVal">-- FPS</span><small id="seedVal">GLOBAL WORLD</small></div>
+<button id="shareBtn" type="button">SHARE SCORE</button>
 <button id="qualityBtn" type="button">BLOOM: ON</button>
 <button id="fsBtn" type="button">⛶ FULLSCREEN</button>
 <button id="voiceBtn" type="button">VOICE: ON</button>
@@ -351,7 +346,7 @@ body.menuOpen #playerList,body.menuOpen #shareBtn,body.menuOpen #qualityBtn,body
           <div><span>Pet / Ability</span><kbd>P / Q</kbd></div>
           <div><span>Chat / Pause</span><kbd>Enter / Esc</kbd></div>
         </div>
-        <p id="mobileHelp">On phone: left joystick to move, drag right side to look, FIRE to shoot, ADS to zoom. Rotate to landscape for the full view. Host a world or join with a room code below — every player plays in the same world.</p>
+        <p id="mobileHelp">On phone: left joystick to move, drag right side to look, FIRE to shoot, ADS to zoom. Rotate to landscape for the full view. Press DEPLOY and you join the one global open world directly — every player is in the same world, no code needed.</p>
       </section>
       <section class="menuCol">
         <div id="petSelect">
@@ -381,15 +376,9 @@ body.menuOpen #playerList,body.menuOpen #shareBtn,body.menuOpen #qualityBtn,body
       </section>
     </div>
     <div id="mpBar">
-      <span id="mpTitle">🌐 SAME WORLD</span>
+      <span id="mpTitle">🌐 GLOBAL WORLD</span>
       <input id="playerNameInput" maxlength="16" placeholder="Your name" autocomplete="off">
-      <button id="hostBtn" type="button">HOST WORLD</button>
-      <span id="roomCode"></span>
-      <button id="copyRoomBtn" type="button" style="display:none">COPY INVITE</button>
-      <input id="joinInput" maxlength="80" placeholder="Room code / invite" autocomplete="off">
-      <button id="joinBtn" type="button">JOIN</button>
-      <button id="leaveBtn" type="button" style="display:none">LEAVE</button>
-      <span id="mpStatus">Single player — or host / join a code and every player plays in this same world.</span>
+      <span id="mpStatus">Players online: — · Press DEPLOY to join the open world directly. No code needed — the first player hosts automatically.</span>
     </div>
     <div class="menuFoot">
       <button id="playBtn" type="button">▶ &nbsp;DEPLOY</button>
@@ -411,15 +400,13 @@ var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduc
 
 /* seeded RNG (procedural-gen): same seed = same world */
 function hashSeed(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
-var seedParam=null;
-try{seedParam=new URLSearchParams(window.location.search).get("seed");}catch(e){}
-var SEED=(seedParam&&/^[A-Za-z0-9_-]{1,24}$/.test(seedParam))?seedParam:String(Math.floor(1000+Math.random()*9000));
+var SEED="AETHER-GLOBAL-1"; /* fixed global seed: every player gets the exact same world */
 var rngState=hashSeed(SEED);
 function rng(){rngState|=0;rngState=rngState+0x6D2B79F5|0;var t=Math.imul(rngState^rngState>>>15,1|rngState);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
 function srand(a,b){return a+rng()*(b-a);}
 var rand=function(a,b){return a+Math.random()*(b-a);};
-document.getElementById("seedVal").textContent="SEED "+SEED;
-document.getElementById("seedLine").textContent="World seed: "+SEED+" — share it and friends get this exact valley (?seed="+SEED+")";
+document.getElementById("seedVal").textContent="GLOBAL WORLD";
+document.getElementById("seedLine").textContent="One global open world — everyone who presses DEPLOY lands in this exact valley. No room code, ever.";
 
 /* weapon as data (fps-shooter) */
 var WEAPON={name:"Aether Rifle",damage:34,headshotMult:2.2,fireInterval:0.115,magSize:30,reloadTime:1.5,
@@ -3904,11 +3891,37 @@ function updatePet(dt){
 buildPetMesh();
 updatePetPanel();
 
-/* ================= MULTIPLAYER: every player in the SAME world (PeerJS WebRTC P2P) =================
-   Host creates a room code; joiners connect peer-to-peer to the host.
-   Host is authority for seed / waves / bots / boss and relays between guests. */
-var mp={role:null,peer:null,code:null,name:"Player",myId:null,players:{},conns:{},
-  stateTimer:0,botTimer:0,connecting:false,hostConn:null};
+/* ================= MULTIPLAYER: ONE global open world, direct join (PeerJS WebRTC P2P) =================
+   No room codes. On DEPLOY every player auto-connects to the deterministic global host id.
+   If nobody is hosting yet, the first player automatically claims that id and becomes host.
+   If the host leaves, the remaining player with the lowest id reclaims the global host id
+   and everyone else reconnects automatically. Host is authority for waves / bots / boss
+   and relays between guests. Fixed seed above = same world for everyone. */
+var GLOBAL_PEER_ID="aether-strike-global-world-its2pawan-v1";
+function mpNewClientId(){
+  var chars="abcdefghijklmnopqrstuvwxyz0123456789",s="";
+  for(var i=0;i<10;i++)s+=chars[Math.floor(Math.random()*chars.length)];
+  return "aether-strike-p-"+s;
+}
+var mp={role:null,peer:null,name:"Player",myId:mpNewClientId(),players:{},conns:{},
+  stateTimer:0,botTimer:0,connecting:false,hostConn:null,hostId:null,gen:0,attempts:0,
+  retryTimer:null,phase:"idle",welcomed:false,migrating:false,_statusKey:""};
+function mpOnlineCount(){return 1+Object.keys(mp.players).length;}
+function mpRefreshStatus(){
+  var key=[mp.role,mp.phase,mp.connecting,mpOnlineCount()].join("|");
+  if(key===mp._statusKey)return;
+  mp._statusKey=key;
+  if(mp.role==="host")
+    mpStatus("Players online: "+mpOnlineCount()+" · You are the world host — new players join your world automatically.","ok");
+  else if(mp.role==="guest")
+    mpStatus("Players online: "+mpOnlineCount()+" · Connected to the global world.","ok");
+  else if(mp.connecting)
+    mpStatus("Players online: — · Connecting to the global world…","");
+  else if(mp.phase==="offline")
+    mpStatus("Players online: 1 (you) · Global world unreachable right now — playing solo, auto-retrying in background.","err");
+  else
+    mpStatus("Players online: — · Press DEPLOY to join the open world directly. No code needed — the first player hosts automatically.","");
+}
 function mpStatus(text,cls){
   var el=$("mpStatus");if(!el)return;
   el.textContent=text;el.className=cls||"";
@@ -3922,19 +3935,6 @@ function mpMyName(){
   mp.name=mpCleanName(v);
   if($("playerNameInput")&&!$("playerNameInput").value)$("playerNameInput").value=mp.name;
   return mp.name;
-}
-function mpRoomCode(){
-  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";
-  for(var i=0;i<6;i++)c+=chars[Math.floor(Math.random()*chars.length)];
-  return c;
-}
-function mpPeerId(code){return "aetherstrike-"+code.toLowerCase();}
-function mpParseCode(raw){
-  if(!raw)return null;
-  var m=String(raw).match(/room=([A-Za-z0-9]{4,10})/i);
-  var code=m?m[1]:String(raw).replace(/[^A-Za-z0-9]/g,"");
-  code=code.toUpperCase();
-  return code.length>=4?code.slice(0,10):null;
 }
 function mpSend(msg){
   if(!mp.role)return;
@@ -3973,8 +3973,8 @@ function mpPlayerListUI(){
   if(!mp.role){el.style.display="none";return;}
   el.style.display="block";
   var count=1+Object.keys(mp.players).length;
-  var html="<b>🌐 "+(mp.code||"")+" · "+count+" player"+(count>1?"s":"")+" · seed "+SEED+"</b>";
-  html+="<div>● "+mp.name+" (you"+(mp.role==="host"?" · host":"")+') <span class="php">'+Math.ceil(Math.max(0,hp))+" HP</span></div>";
+  var html="<b>🌐 GLOBAL WORLD · "+count+" online</b>";
+  html+="<div>● "+mp.name+" (you"+(mp.role==="host"?" · world host":"")+') <span class="php">'+Math.ceil(Math.max(0,hp))+" HP</span></div>";
   for(var id in mp.players){
     var p=mp.players[id];
     html+="<div>● "+String(p.name||"Player").replace(/[<>]/g,"")+
@@ -3983,12 +3983,8 @@ function mpPlayerListUI(){
   el.innerHTML=html;
 }
 function mpSetConnectedUI(){
-  $("roomCode").textContent=mp.code||"";
-  $("copyRoomBtn").style.display=mp.role?"":"none";
-  $("leaveBtn").style.display=mp.role?"":"none";
-  $("hostBtn").disabled=!!mp.role||mp.connecting;
-  $("joinBtn").disabled=!!mp.role||mp.connecting;
   mpPlayerListUI();
+  mpRefreshStatus();
 }
 /* ---- remote avatar: detailed character + name tag + HP bar + pet ---- */
 function mpBuildRemotePet(type,stage){
@@ -4056,7 +4052,7 @@ function mpRemovePlayer(id,announce){
     killfeed(p.name+" left");
     toast("Player left",p.name);
   }
-  mpPlayerListUI();
+  mpSetConnectedUI();
 }
 function mpUpsertPlayer(id,data){
   var p=mp.players[id];
@@ -4088,7 +4084,7 @@ function mpUpsertPlayer(id,data){
     toast("Player joined",p.name+" is in your world");
     beep(880,0.12,"square",0.06,220);
   }
-  mpPlayerListUI();
+  mpSetConnectedUI();
   return p;
 }
 function mpMyState(){
@@ -4224,28 +4220,34 @@ function mpOnData(msg,fromId){
   if(msg.t==="hello"&&mp.role==="host"){
     var p=mpUpsertPlayer(fromId,{name:msg.name,hero:msg.hero,petType:msg.petType,
       petName:msg.petName,x:msg.x,y:msg.y,z:msg.z,hp:100,playing:false});
-    mpSendTo(fromId,{t:"welcome",seed:SEED,wave:wave,code:mp.code,
-      host:{id:"host",name:mp.name,hero:selectedHero,petType:pet.type,petName:pet.name,
+    var roster=Object.keys(mp.players).filter(function(id){return id!==fromId;}).map(function(id){
+      var rp=mp.players[id];
+      return {id:id,name:rp.name,hero:rp.hero,petType:rp.petType,petName:rp.petName,
+        petStage:rp.petStage,x:rp.pos.x,y:rp.pos.y,z:rp.pos.z,hp:rp.hp,maxHp:rp.maxHp,
+        playing:rp.playing,dead:rp.dead,yaw:rp.targetRy!=null?rp.targetRy-Math.PI:0};
+    });
+    mpSendTo(fromId,{t:"welcome",seed:SEED,wave:wave,roster:roster,
+      host:{id:mp.myId,name:mp.name,hero:selectedHero,petType:pet.type,petName:pet.name,
         petStage:pet.stage,x:playerPos.x,y:playerPos.y,z:playerPos.z,hp:Math.round(hp),
         maxHp:maxHp,playing:playing,dead:dead,yaw:yaw}});
     if(started)mpSendTo(fromId,mpBotSnapshot());
     mpBroadcast({t:"sys",text:p.name+" joined the world"},fromId);
   }
   else if(msg.t==="welcome"&&mp.role==="guest"){
-    if(msg.seed&&msg.seed!==SEED){
-      mpStatus("Host world seed "+msg.seed+" — reloading into the same world…","ok");
-      var q="?room="+encodeURIComponent(mp.code)+"&seed="+encodeURIComponent(msg.seed)+
-        "&name="+encodeURIComponent(mp.name)+"&hero="+encodeURIComponent(selectedHero)+
-        "&pet="+encodeURIComponent(pet.type);
-      setTimeout(function(){window.location.search=q;},350);
-      return;
-    }
+    mp.welcomed=true;mp.migrating=false;
+    mp.hostId=msg.host?msg.host.id:null;
     wave=msg.wave||wave;
     mpClearLocalBots();
-    if(msg.host)mpUpsertPlayer("host",msg.host);
-    mpStatus("✅ Connected to room "+mp.code+" — same world, seed "+SEED+". Pick hero/pet, then DEPLOY!","ok");
-    sysChat("Connected to room "+mp.code+" (seed "+SEED+"). Same world as host.");
+    if(msg.host)mpUpsertPlayer(msg.host.id,msg.host);
+    (msg.roster||[]).forEach(function(r){
+      if(r&&r.id&&r.id!==mp.myId)mpUpsertPlayer(r.id,r);
+    });
+    sysChat("Connected to the global world — "+mpOnlineCount()+" player(s) online. Same world for everyone.");
+    toast("Global world","Connected — "+mpOnlineCount()+" online");
     updateHUD();mpSetConnectedUI();
+  }
+  else if(msg.t==="hostdown"&&mp.role==="guest"){
+    mpHostLost(msg.roster);
   }
   else if(msg.t==="state"){
     var sid=msg.id||fromId;
@@ -4306,116 +4308,203 @@ function mpOnData(msg,fromId){
     mpRemovePlayer(msg.id||fromId,true);
   }
 }
-function mpDisconnect(reason){
-  var wasRole=mp.role;
-  try{mpBroadcast({t:"leave",id:mp.myId});}catch(e){}
+/* ---- direct-join state machine: join global host, else become it ---- */
+function mpTeardown(){
+  mp.gen++; /* invalidate every callback from the old peer */
   for(var id in mp.conns){try{mp.conns[id].close();}catch(e){}}
   if(mp.hostConn){try{mp.hostConn.close();}catch(e){}}
   if(mp.peer){try{mp.peer.destroy();}catch(e){}}
+  mp.role=null;mp.peer=null;mp.conns={};mp.hostConn=null;
+  mp.connecting=false;mp.welcomed=false;mp.hostId=null;
+}
+function mpClearPlayers(){
   Object.keys(mp.players).forEach(function(id){mpRemovePlayer(id,false);});
-  mp.role=null;mp.peer=null;mp.code=null;mp.conns={};mp.hostConn=null;mp.connecting=false;
-  if(wasRole==="guest"&&started&&playing&&bots.filter(function(b){return b.alive;}).length===0){
-    waveState="active";spawnWave();
-  }
-  mpStatus(reason||"Left the room — single player. Host or join anytime.","");
-  mpSetConnectedUI();
 }
-function mpPeerError(err,context){
-  var type=err&&err.type?err.type:"error";
-  mp.connecting=false;
-  if(type==="unavailable-id"&&context==="host"){
-    mpStatus("That room code was taken — retrying with a new code…","");
-    setTimeout(mpHost,400);return;
-  }
-  if(type==="peer-unavailable"){
-    mpStatus("❌ Room not found. Check the code — host must keep the game open. Single player still works (DEPLOY).","err");
-  }else if(type==="network"||type==="server-error"||type==="socket-error"||type==="socket-closed"){
-    mpStatus("❌ Multiplayer broker unreachable (network). Single player still works — press DEPLOY, or retry Host/Join.","err");
-  }else{
-    mpStatus("❌ Multiplayer error ("+type+"). Single player still works — press DEPLOY.","err");
-  }
-  if(!mp.role&&mp.peer){try{mp.peer.destroy();}catch(e){}mp.peer=null;}
-  mpSetConnectedUI();
+function mpScheduleRetry(ms){
+  if(mp.retryTimer)clearTimeout(mp.retryTimer);
+  mp.retryTimer=setTimeout(function(){
+    mp.retryTimer=null;
+    if(!mp.role&&!mp.connecting&&started)mpAutoJoin();
+  },ms);
 }
-function mpHost(){
+function mpFallback(){
+  var wasGuest=mp.role==="guest";
+  mpTeardown();
+  mpClearPlayers();
+  mp.phase="offline";mp.migrating=false;
+  if(started&&(wasGuest||bots.filter(function(b){return b.alive;}).length===0)){
+    mpClearLocalBots();waveState="active";spawnWave();
+  }
+  sysChat("Global world unreachable right now — solo mode. Auto-retrying in background.");
+  toast("Global world","Offline — solo mode, auto-retrying");
+  mpSetConnectedUI();
+  mpScheduleRetry(20000);
+}
+function mpAutoJoin(){
   if(mp.role||mp.connecting)return;
+  if(mp.retryTimer){clearTimeout(mp.retryTimer);mp.retryTimer=null;}
+  mpMyName();
   if(typeof Peer==="undefined"){
-    mpStatus("❌ PeerJS failed to load (CDN/network). Single player still works — press DEPLOY.","err");
+    mp.phase="offline";mpRefreshStatus();
+    sysChat("Global world offline (network) — solo mode. Will auto-retry.");
+    mpScheduleRetry(20000);
     return;
   }
-  mpMyName();
-  mp.connecting=true;mpSetConnectedUI();
-  mp.code=mpRoomCode();
-  mpStatus("Creating room "+mp.code+"…","");
+  mp.connecting=true;mp.phase="joining";mp.attempts=0;
+  mpRefreshStatus();
+  mpTryJoin();
+}
+function mpTryJoin(){
+  var gen=++mp.gen;
   var peer;
-  try{peer=new Peer(mpPeerId(mp.code),{debug:0});}
-  catch(e){mp.connecting=false;mpStatus("❌ Could not start multiplayer: "+e.message,"err");mpSetConnectedUI();return;}
+  try{peer=new Peer(mp.myId,{debug:0});}
+  catch(e){mpFallback();return;}
   mp.peer=peer;
+  var settled=false;
+  var joinTimer=setTimeout(function(){
+    if(gen!==mp.gen||settled)return;
+    settled=true;
+    mpClaimHost(); /* no host answered: first player hosts automatically */
+  },6000);
   peer.on("open",function(){
-    mp.role="host";mp.myId="host";mp.connecting=false;
-    mpStatus("✅ Hosting room "+mp.code+" — share the code/invite, friends join the SAME world (seed "+SEED+"). Then DEPLOY!","ok");
-    sysChat("Hosting room "+mp.code+" — seed "+SEED);
+    if(gen!==mp.gen)return;
+    var conn=peer.connect(GLOBAL_PEER_ID,{reliable:true});
+    mp.hostConn=conn;
+    conn.on("open",function(){
+      if(gen!==mp.gen||settled)return;
+      settled=true;clearTimeout(joinTimer);
+      mp.role="guest";mp.connecting=false;mp.phase="online";mp.attempts=0;mp.welcomed=false;
+      conn.send({t:"hello",id:mp.myId,name:mp.name,hero:selectedHero,petType:pet.type,
+        petName:pet.name,petStage:pet.stage,x:playerPos.x,y:playerPos.y,z:playerPos.z});
+      mpSetConnectedUI();
+      setTimeout(function(){
+        if(mp.role==="guest"&&!mp.welcomed)mpHostLost(null);
+      },8000);
+    });
+    conn.on("data",function(msg){if(gen===mp.gen)mpOnData(msg,mp.hostId||"host");});
+    conn.on("close",function(){
+      if(gen!==mp.gen)return;
+      if(mp.role==="guest")mpHostLost(null);
+      else if(!settled){settled=true;clearTimeout(joinTimer);mpClaimHost();}
+    });
+    conn.on("error",function(){});
+  });
+  peer.on("error",function(err){
+    if(gen!==mp.gen)return;
+    var type=err&&err.type;
+    if(type==="peer-unavailable"&&!settled){
+      settled=true;clearTimeout(joinTimer);
+      mpClaimHost(); /* nobody hosting yet: I am the first player */
+    }else if(type==="unavailable-id"&&!settled){
+      settled=true;clearTimeout(joinTimer);
+      mp.myId=mpNewClientId();
+      try{peer.destroy();}catch(e){}
+      if(mp.peer===peer)mp.peer=null;
+      setTimeout(function(){if(!mp.role&&!mp.peer)mpTryJoin();},400);
+    }else if((type==="network"||type==="server-error"||type==="socket-error"||type==="socket-closed")&&!mp.role&&!settled){
+      settled=true;clearTimeout(joinTimer);
+      mpFallback();
+    }
+  });
+  peer.on("disconnected",function(){
+    if(gen!==mp.gen)return;
+    if(mp.role==="guest"){try{peer.reconnect();}catch(e){}}
+  });
+}
+function mpClaimHost(){
+  var old=mp.peer;mp.peer=null;mp.hostConn=null;
+  if(old){try{old.destroy();}catch(e){}}
+  var gen=++mp.gen;
+  mp.connecting=true;mp.phase="claiming";mpRefreshStatus();
+  var peer;
+  try{peer=new Peer(GLOBAL_PEER_ID,{debug:0});}
+  catch(e){mpFallback();return;}
+  mp.peer=peer;
+  var settled=false;
+  var claimTimer=setTimeout(function(){
+    if(gen!==mp.gen||settled)return;
+    settled=true;mpFallback();
+  },10000);
+  peer.on("open",function(){
+    if(gen!==mp.gen)return;
+    settled=true;clearTimeout(claimTimer);
+    mp.role="host";mp.connecting=false;mp.phase="online";mp.attempts=0;mp.hostId=mp.myId;
+    if(mp.migrating){
+      mp.migrating=false;
+      mpClearLocalBots();
+      if(started){waveState="active";spawnWave();}
+      sysChat("Host left — you are now hosting the global world. Everyone reconnects automatically.");
+      toast("Global world","You are the new host");
+    }else{
+      sysChat("You are the first player online — hosting the global world. Everyone who presses DEPLOY joins you automatically.");
+      toast("Global world","Hosting — players join automatically");
+      if(started&&bots.filter(function(b){return b.alive;}).length===0&&waveState!=="cleared"){
+        waveState="active";spawnWave();
+      }
+    }
     mpSetConnectedUI();
   });
   peer.on("connection",function(conn){
+    if(gen!==mp.gen)return;
     mp.conns[conn.peer]=conn;
-    conn.on("data",function(msg){mpOnData(msg,conn.peer);});
+    conn.on("data",function(msg){if(gen===mp.gen)mpOnData(msg,conn.peer);});
     conn.on("close",function(){
-      var p=mp.players[conn.peer];
+      if(gen!==mp.gen)return;
       mpBroadcast({t:"leave",id:conn.peer},conn.peer);
       mpRemovePlayer(conn.peer,true);
       delete mp.conns[conn.peer];
-    });
-    conn.on("error",function(){});
-  });
-  peer.on("error",function(err){mpPeerError(err,"host");});
-  peer.on("disconnected",function(){
-    if(mp.role==="host")mpStatus("⚠ Broker disconnected — existing players stay connected; new joins may fail.","err");
-  });
-}
-function mpJoin(rawCode){
-  if(mp.role||mp.connecting)return;
-  if(typeof Peer==="undefined"){
-    mpStatus("❌ PeerJS failed to load (CDN/network). Single player still works — press DEPLOY.","err");
-    return;
-  }
-  var code=mpParseCode(rawCode!=null?rawCode:$("joinInput").value);
-  if(!code){
-    mpStatus("Enter a room code (e.g. K7PX2Q) or paste the invite, then JOIN.","err");
-    $("joinInput").focus();return;
-  }
-  mpMyName();
-  mp.connecting=true;mp.code=code;mpSetConnectedUI();
-  mpStatus("Joining room "+code+"… connecting peer-to-peer to host","");
-  var peer;
-  try{peer=new Peer({debug:0});}
-  catch(e){mp.connecting=false;mpStatus("❌ Could not start multiplayer: "+e.message,"err");mpSetConnectedUI();return;}
-  mp.peer=peer;
-  var joinTimeout=setTimeout(function(){
-    if(mp.connecting){
-      mpStatus("❌ Join timed out — host offline or NAT blocked the P2P link. Try again, or DEPLOY single player.","err");
-      mpDisconnect("Join timed out. Single player ready — press DEPLOY.");
-    }
-  },16000);
-  peer.on("open",function(id){
-    mp.myId=id;
-    var conn=peer.connect(mpPeerId(code),{reliable:true});
-    mp.hostConn=conn;
-    conn.on("open",function(){
-      clearTimeout(joinTimeout);
-      mp.role="guest";mp.connecting=false;
-      conn.send({t:"hello",name:mp.name,hero:selectedHero,petType:pet.type,petName:pet.name,
-        x:playerPos.x,y:playerPos.y,z:playerPos.z});
-      mpStatus("Connected to host — loading the same world (seed check)…","ok");
       mpSetConnectedUI();
     });
-    conn.on("data",function(msg){mpOnData(msg,"host");});
-    conn.on("close",function(){
-      if(mp.role==="guest")mpDisconnect("Host left / connection closed — you are now single player in this world.");
-    });
     conn.on("error",function(){});
   });
-  peer.on("error",function(err){clearTimeout(joinTimeout);mpPeerError(err,"join");});
+  peer.on("error",function(err){
+    if(gen!==mp.gen)return;
+    var type=err&&err.type;
+    if(type==="unavailable-id"&&!settled){
+      settled=true;clearTimeout(claimTimer);
+      mp.attempts++;
+      try{peer.destroy();}catch(e){}
+      if(mp.peer===peer)mp.peer=null;
+      if(mp.attempts>6){mpFallback();return;}
+      mp.phase="joining";mpRefreshStatus();
+      setTimeout(function(){if(!mp.role&&!mp.peer)mpTryJoin();},700+Math.random()*900);
+    }else if((type==="network"||type==="server-error"||type==="socket-error"||type==="socket-closed")&&!mp.role&&!settled){
+      settled=true;clearTimeout(claimTimer);
+      mpFallback();
+    }
+  });
+  peer.on("disconnected",function(){
+    if(gen!==mp.gen)return;
+    if(mp.role==="host"){try{peer.reconnect();}catch(e){}}
+  });
+}
+/* host migration: lowest remaining player id reclaims the global host id */
+function mpHostLost(rosterIds){
+  if(mp.role!=="guest")return;
+  var known={};known[mp.myId]=true;
+  Object.keys(mp.players).forEach(function(id){
+    if(id!==mp.hostId)known[id]=true;
+  });
+  (rosterIds||[]).forEach(function(id){
+    if(id&&id!==mp.hostId)known[id]=true;
+  });
+  var ids=Object.keys(known).sort();
+  var winner=ids[0];
+  sysChat("World host left — reconnecting to the global world automatically…");
+  toast("Global world","Host left — reconnecting…");
+  mpTeardown();
+  mpClearPlayers();
+  mp.migrating=true;
+  mp.connecting=true;mp.phase="migrating";
+  mpSetConnectedUI();
+  if(winner===mp.myId){
+    setTimeout(function(){if(!mp.role)mpClaimHost();},900);
+  }else{
+    var rank=ids.indexOf(mp.myId);
+    setTimeout(function(){
+      if(!mp.role){mp.connecting=false;mpAutoJoin();}
+    },2600+rank*700);
+  }
 }
 /* per-frame multiplayer tick: state sync 12Hz, host bot snapshot ~8Hz, avatar interpolation */
 function mpTick(dt){
@@ -4424,7 +4513,7 @@ function mpTick(dt){
   if(mp.stateTimer<=0){
     mp.stateTimer=0.083;
     mpBroadcast(mpMyState());
-    mpPlayerListUI();
+    mpSetConnectedUI();
   }
   if(mp.role==="host"&&started){
     mp.botTimer-=dt;
@@ -4469,24 +4558,19 @@ function mpTick(dt){
     }
   }
 }
-/* menu wiring + invite params (?room=CODE&seed=SEED auto-joins the same world) */
+/* menu wiring: name only — DEPLOY joins the global world directly */
 (function mpInit(){
-  $("hostBtn").addEventListener("click",function(){ensureAudio();mpHost();});
-  $("joinBtn").addEventListener("click",function(){ensureAudio();mpJoin();});
-  $("joinInput").addEventListener("keydown",function(e){if(e.key==="Enter")mpJoin();e.stopPropagation();});
   $("playerNameInput").addEventListener("keydown",function(e){e.stopPropagation();});
-  $("leaveBtn").addEventListener("click",function(){mpDisconnect();});
-  $("copyRoomBtn").addEventListener("click",function(){
-    var btn=this;
-    var invite="AETHER STRIKE room "+mp.code+" — join the same world: ?room="+mp.code+"&seed="+SEED;
-    function done(msg){btn.textContent=msg;setTimeout(function(){btn.textContent="COPY INVITE";},2200);}
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(invite).then(function(){done("COPIED ✓");}).catch(function(){done(mp.code);});
-    }else done(mp.code);
+  $("playerNameInput").addEventListener("change",function(){mpMyName();mpPlayerListUI();});
+  window.addEventListener("beforeunload",function(){
+    try{
+      if(mp.role==="host")mpBroadcast({t:"hostdown",roster:Object.keys(mp.players)});
+      else if(mp.role==="guest")mpBroadcast({t:"leave",id:mp.myId});
+    }catch(e){}
   });
   try{
     var params=new URLSearchParams(window.location.search);
-    var nameParam=params.get("name"),roomParam=params.get("room");
+    var nameParam=params.get("name");
     var heroParam=params.get("hero"),petParam=params.get("pet");
     if(nameParam)$("playerNameInput").value=nameParam.slice(0,16);
     if(heroParam&&HEROES[heroParam]){
@@ -4501,17 +4585,10 @@ function mpTick(dt){
         b.classList.toggle("sel",b.getAttribute("data-pet")===petParam);});
       buildPetMesh();updatePetPanel();
     }
-    if(roomParam){
-      var code=mpParseCode(roomParam);
-      if(code){
-        $("joinInput").value=code;
-        mpStatus("Invite found — auto-joining room "+code+" (seed "+SEED+")…","");
-        setTimeout(function(){mpJoin(code);},700);
-      }
-    }
   }catch(e){}
   updateViewmodelLook();
-  mpSetConnectedUI();
+  mpRefreshStatus();
+  mpPlayerListUI();
 })();
 
 
@@ -4595,6 +4672,8 @@ function requestLock(){
 }
 playBtn.addEventListener("click",function(){
   ensureAudio();
+  mpMyName();
+  mpAutoJoin(); /* DEPLOY = direct join into the one global open world */
   goFullscreenLandscape();
   menu.style.display="none";
   document.body.classList.remove("menuOpen");
@@ -4604,9 +4683,9 @@ playBtn.addEventListener("click",function(){
     if(typeof updateViewmodelLook==="function")updateViewmodelLook();
     speak("start",null,0.85);
     if(typeof mp!=="undefined"&&mp&&mp.role==="guest"){
-      sysChat("Joined host world — same seed, same waves. Fight together!");
+      sysChat("Joined the global world — same waves, fight together!");
     }else spawnWave();
-    sysChat("Welcome to Aether Valley. Seed "+SEED+".");
+    sysChat("Welcome to Aether Valley — the one global open world. No code, everyone lands here.");
     sysChat("Defend the village. Loot fallen bots for ammo.");
     setTimeout(function(){addChat("Rogue-7","human spotted near the village. moving in");},1600);
   }
@@ -4675,7 +4754,7 @@ document.addEventListener("keydown",function(e){
 });
 document.addEventListener("keyup",function(e){keys[e.code]=false;});
 
-/* chat (local only — bots reply; no online backend in a static page) */
+/* chat: global-world players when connected; bots reply when solo */
 var chatInput=$("chatInput");
 function openChat(){
   if(!started)return;
@@ -4708,17 +4787,17 @@ $("actBtn").addEventListener("click",function(){ensureAudio();if(playing)interac
 $("petBtn").addEventListener("click",function(){ensureAudio();if(playing)cyclePetMode();});
 $("abilityBtn").addEventListener("click",function(){ensureAudio();if(playing)petAbility();});
 
-/* share score + seed (text only; the shell owns the page link) */
+/* share score (text only; the shell owns the page link) */
 $("shareBtn").addEventListener("click",function(){
   var btn=this;
   var text="AETHER STRIKE — I scored "+score+" with "+kills+" kills on wave "+wave+
-    " in Aether Valley (seed "+SEED+"). Play the same world with ?seed="+SEED;
-  function done(msg){btn.textContent=msg;setTimeout(function(){btn.textContent="SHARE SCORE + SEED";},2200);}
+    " in the Aether Valley global open world. Press DEPLOY and you join the same world — no code needed.";
+  function done(msg){btn.textContent=msg;setTimeout(function(){btn.textContent="SHARE SCORE";},2200);}
   if(navigator.share){
     navigator.share({title:"Voxel Strike",text:text}).then(function(){done("SHARED ✓");}).catch(function(){});
   }else if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(function(){done("COPIED ✓");}).catch(function(){done("COPY FAILED");});
-  }else done("SEED: "+SEED);
+  }else done("COPY FAILED");
 });
 
 /* touch controls */
